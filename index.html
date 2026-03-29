@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheekNumber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hidden { display: none; }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #25D366;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <nav class="bg-gray-800 p-4 shadow-lg flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-400">CheekNumber</h1>
+        <div class="flex items-center gap-2 bg-gray-700 px-3 py-1 rounded-lg">
+            <span class="text-xl">🇺🇸</span>
+            <span class="font-medium text-sm">Amerika +1</span>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-20 px-4 text-center">
+        <h2 class="text-3xl font-semibold mb-8">Numara Servisi Seçin</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            
+            <button onclick="selectWhatsApp()" class="flex items-center justify-center gap-4 bg-green-600 hover:bg-green-700 p-6 rounded-2xl transition-all transform hover:scale-105 shadow-xl">
+                <i class="fab fa-whatsapp text-4xl"></i>
+                <span class="text-xl font-bold">WhatsApp</span>
+            </button>
+
+            <button onclick="selectTelegram()" class="flex items-center justify-center gap-4 bg-blue-500 hover:bg-blue-600 p-6 rounded-2xl transition-all transform hover:scale-105 shadow-xl">
+                <i class="fab fa-telegram-plane text-4xl"></i>
+                <span class="text-xl font-bold">Telegram</span>
+            </button>
+        </div>
+
+        <div id="statusArea" class="mt-12 max-w-md mx-auto p-6 bg-gray-800 rounded-xl hidden border border-gray-700">
+            
+            <div id="loading" class="flex flex-col items-center gap-4">
+                <div class="loader"></div>
+                <p class="text-yellow-400 font-medium italic">Lütfen bekleyin...</p>
+            </div>
+
+            <div id="result" class="hidden animate-bounce">
+                <p class="text-gray-400 mb-2">Tanımlanan Numara:</p>
+                <p class="text-2xl font-mono font-bold text-green-400 tracking-wider">213 900 4420</p>
+                <div class="mt-4 flex justify-center items-center gap-2 text-sm">
+                    <span>🇺🇸 Ülke: Amerika (+1)</span>
+                </div>
+            </div>
+
+            <div id="error" class="hidden text-red-500">
+                <i class="fas fa-exclamation-triangle text-3xl mb-2"></i>
+                <p class="font-bold">Hata: Numara stokta yok!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const statusArea = document.getElementById('statusArea');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const error = document.getElementById('error');
+
+        function resetDisplay() {
+            statusArea.classList.remove('hidden');
+            loading.classList.add('hidden');
+            result.classList.add('hidden');
+            error.classList.add('hidden');
+        }
+
+        function selectWhatsApp() {
+            resetDisplay();
+            loading.classList.remove('hidden');
+            
+            // 2 saniye bekletme simülasyonu
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+            }, 2000);
+        }
+
+        function selectTelegram() {
+            resetDisplay();
+            error.classList.remove('hidden');
+        }
+    </script>
+
+    <footer class="fixed bottom-4 w-full text-center text-gray-600 text-xs">
+        Secured by BerksGamesDev
+    </footer>
+
+</body>
+</html>
